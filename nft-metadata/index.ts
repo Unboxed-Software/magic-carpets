@@ -34,12 +34,14 @@ async function uploadImages(): Promise<string> {
 }
 
 function compileMetadata(baseImageURL: string) {
-  const imageCount = fs.readdirSync("nft-metadata/images").length
+  const imageFiles = fs.readdirSync("nft-metadata/images")
+  const imageCount = imageFiles.length
 
   for (let i = 0; i < imageCount; i++) {
+    const name = imageFiles[i].replace(".png", "")
     const data = {
-      name: `Magic Carpet ${i}`,
-      image: baseImageURL + i + ".png",
+      name: name,
+      image: baseImageURL + name + ".png",
       tokenId: i,
     }
 

@@ -1,16 +1,16 @@
 import { ethers } from "hardhat"
-import { MagicCarpets } from "../typechain-types"
+import { HiroCollectibles } from "../typechain-types"
 import { SignerWithAddress } from "@nomiclabs/hardhat-ethers/signers"
 import { loadFixture } from "@nomicfoundation/hardhat-network-helpers"
 import { expect } from "chai"
 
-describe("MagicCarpets", function () {
+describe("Hiro Collectibles", function () {
   async function baseFixture(): Promise<{
-    contract: MagicCarpets
+    contract: HiroCollectibles
     owner: SignerWithAddress
     otherAddresses: SignerWithAddress[]
   }> {
-    const ContractFactory = await ethers.getContractFactory("MagicCarpets")
+    const ContractFactory = await ethers.getContractFactory("HiroCollectibles")
 
     const contract = await ContractFactory.deploy()
     await contract.deployed()

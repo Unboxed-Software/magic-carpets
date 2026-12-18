@@ -7,7 +7,7 @@ async function main() {
 
   console.log("Account balance:", (await deployer.getBalance()).toString())
 
-  const ContractFactory = await ethers.getContractFactory("MagicCarpets")
+  const ContractFactory = await ethers.getContractFactory("HiroCollectibles")
   const contract = await ContractFactory.deploy()
 
   console.log("Token address:", contract.address)
